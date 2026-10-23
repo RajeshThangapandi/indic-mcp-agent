@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: enterprise_ro
+      POSTGRES_PASSWORD: enterprise_dev_password
+      POSTGRES_DB: enterprise_intelligence
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/postgres_init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U enterprise_ro -d enterprise_intelligence"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
